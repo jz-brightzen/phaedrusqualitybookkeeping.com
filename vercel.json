@@ -10,6 +10,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    { "source": "/otter", "destination": "/api/otter?path=/otter" },
+    { "source": "/otter/", "destination": "/api/otter?path=/otter/" },
+    { "source": "/otter/:slug", "destination": "/api/otter?slug=:slug&path=/otter/:slug" },
+    { "source": "/otter/:slug/", "destination": "/api/otter?slug=:slug&path=/otter/:slug/" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
