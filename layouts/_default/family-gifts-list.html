@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Params.person }}'s Gift List</title>
+  <meta name="description" content="{{ .Params.summary | default .Description }}">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  {{ partial "family-gifts-css.html" . }}
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="header-brand" href="/family/">Family<span>.house</span></a>
+    <a class="header-back" href="/family/gifts/">All gift lists</a>
+  </div></header>
+  <main class="page-main">
+    <p class="eyebrow">Gift list</p>
+    <h1>{{ .Params.person }}'s Gift List</h1>
+    <p class="page-lede">Everything on {{ .Params.person }}'s list, with a few Amazon options for each. Tap a picture to see it on Amazon.</p>
+    {{ $dir := .Params.imgdir }}
+    {{ range $i, $it := .Params.items }}
+    <article class="gift">
+      <div class="gift-head">
+        <div class="gift-num">{{ add $i 1 }}</div>
+        <div>
+          <h2 class="gift-name">{{ $it.name }}</h2>
+          {{ with $it.note }}<p class="gift-note">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      {{ if $it.coupon }}
+      <div class="coupon">
+        <div class="coupon-icon">🎟️</div>
+        <div>
+          <div class="coupon-kicker">Handmade coupon</div>
+          <div class="coupon-text">{{ $it.couponText }}</div>
+        </div>
+      </div>
+      {{ else }}
+      <div class="opts">
+        {{ range $it.options }}
+        <div class="opt">
+          <a class="opt-img" href="https://www.amazon.com/dp/{{ .asin }}" target="_blank" rel="noopener nofollow"><img src="{{ $dir }}{{ .asin }}.jpg" alt="{{ .label }}" loading="lazy"></a>
+          <a class="opt-body" href="https://www.amazon.com/dp/{{ .asin }}" target="_blank" rel="noopener nofollow">
+            <span class="opt-label">{{ .label }}</span>
+            {{ with .price }}<span class="opt-price">{{ . }}</span>{{ end }}
+            <span class="opt-go">View on Amazon</span>
+          </a>
+          <div class="credit">Image: Amazon</div>
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+    </article>
+    {{ end }}
+    <p class="fine">Prices as listed on Amazon on {{ .Params.priceDate }}; they change. Check size and color on the Amazon page before ordering.</p>
+  </main>
+  <footer class="site-footer"><p>Family · House pages</p></footer>
+</body>
+</html>
