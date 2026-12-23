@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animalz · Initial Business Review</title>
+<style>body{margin:0;font:15px system-ui,sans-serif;color:#1d2433}#gate{max-width:360px;margin:18vh auto;padding:28px;border:1px solid #e5e7eb;border-radius:10px}#gate h1{font-size:20px;margin:0 0 6px}#gate p{color:#6b7280;margin:0 0 16px}#gate input{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #cbd5e1;border-radius:6px}#gate button{margin-top:10px;width:100%;padding:10px;font-size:15px;background:#2f5d8a;color:#fff;border:0;border-radius:6px;cursor:pointer}#err{color:#c0392b;font-size:13px;min-height:18px;margin-top:8px}#doc{max-width:1000px;margin:auto}</style></head><body>
+<form id="gate"><h1>Animalz · Initial Business Review</h1><p>This page is password protected.</p><input id="pw" type="password" placeholder="Password" autofocus><button type="submit">Open</button><div id="err"></div></form><div id="doc"></div>
+<script>
+const D=__PQB_LOCKED_DATA__;
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById("gate").addEventListener("submit",async e=>{e.preventDefault();
+try{const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("pw").value),"PBKDF2",false,["deriveKey"]);
+const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:D.n,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.i)},k,u(D.c));
+document.getElementById("gate").remove();document.getElementById("doc").innerHTML=new TextDecoder().decode(p);}
+catch(_){document.getElementById("err").textContent="Wrong password.";}});
+</script></body></html>

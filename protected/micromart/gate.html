@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>MicroMart Financing weekly report</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f3f3ee; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #14181a; }
+  .gate { max-width: 400px; margin: 12vh auto 0; padding: 0 16px; }
+  .gate__card { background: #ffffff; border-radius: 8px; overflow: hidden; }
+  .gate__band { background: #14181a; color: #ffffff; padding: 16px; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .gate__body { padding: 24px 16px 20px; }
+  .gate__title { margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 700; }
+  .gate__hint { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: #5b6468; }
+  .gate__label { display: block; margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #5b6468; }
+  .gate__input { box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #7d8589; border-radius: 4px; font: inherit; font-size: 16px; color: #14181a; background: #ffffff; }
+  .gate__input:focus-visible, .gate__btn:focus-visible, .mmf-link:focus-visible, .mmf-back:focus-visible { outline: 2px solid #0b6b3f; outline-offset: 2px; }
+  .gate__btn { box-sizing: border-box; width: 100%; height: 44px; margin-top: 12px; border: 0; border-radius: 4px; background: #14181a; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .gate__btn[disabled] { opacity: .6; cursor: default; }
+  .gate__err { min-height: 20px; margin: 12px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; color: #a32014; }
+  .mmf-detail { padding: 16px 0; }
+  .mmf-hint { max-width: 640px; margin: 12px auto 0; padding: 0 16px; box-sizing: border-box; text-align: left; font-size: 12px; line-height: 16px; color: #5b6468; }
+  .mmf-link:hover { text-decoration-color: #14181a; }
+  [hidden] { display: none !important; }
+/* MicroMart Financing weekly report: component styles.
+   One fixed layout, 640px max and fluid to 320px. No media queries, flex or grid:
+   every multi-column structure is a table, so the same markup survives email clients. */
+
+body { margin: 0; background: #f3f3ee; }
+
+/* Sheet */
+.mmf-report { box-sizing: border-box; width: 100%; max-width: 640px; margin: 0 auto; background: #ffffff; color: #14181a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; text-align: left; }
+.mmf-body { padding: 0 16px; }
+.mmf-demo { padding: 16px; }
+
+/* Header band, title, summary */
+.mmf-header { width: 100%; border-collapse: collapse; background: #14181a; }
+.mmf-header__brand { padding: 16px; color: #ffffff; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; text-align: left; vertical-align: middle; }
+.mmf-entity { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid #3ddc84; border-radius: 4px; color: #3ddc84; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
+.mmf-header__date { padding: 16px 16px 16px 0; color: #b9c1c4; font-size: 12px; line-height: 16px; text-align: right; vertical-align: middle; white-space: nowrap; }
+.mmf-header__when { display: block; color: #ffffff; font-size: 14px; line-height: 20px; font-weight: 700; }
+.mmf-intro { padding: 24px 16px 16px; }
+.mmf-title { margin: 0 0 8px; color: #14181a; font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.mmf-lede { margin: 0; color: #14181a; font-size: 17px; line-height: 25px; font-weight: 400; }
+
+/* Headline tiles: a 2 x 2 table at every width */
+.mmf-tilewrap { padding: 0 8px; }
+.mmf-tiles { width: 100%; border-collapse: separate; border-spacing: 8px; }
+.mmf-tile { width: 50%; padding: 12px; background: #f3f3ee; border-radius: 8px; text-align: left; vertical-align: top; }
+.mmf-tile__label { color: #5b6468; font-size: 12px; line-height: 16px; font-weight: 600; }
+.mmf-tile__value { margin-top: 4px; color: #14181a; font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.mmf-tile__delta { margin-top: 4px; color: #5b6468; font-size: 12px; line-height: 16px; }
+.mmf-tile__status { margin-top: 8px; }
+
+/* Sections */
+.mmf-sec { margin-top: 24px; }
+.mmf-section { width: 100%; border-collapse: collapse; border-top: 1px solid #14181a; }
+.mmf-section__label { padding: 12px 0 8px; color: #14181a; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; vertical-align: middle; }
+.mmf-section__status { padding: 12px 0 8px; text-align: right; vertical-align: middle; white-space: nowrap; }
+.mmf-sub { margin: 16px 0 0; color: #14181a; font-size: 14px; line-height: 20px; font-weight: 700; }
+.mmf-caption { margin: 8px 0 0; color: #5b6468; font-size: 12px; line-height: 16px; }
+
+/* Tables: at most four columns, numbers right-aligned, no vertical lines */
+.mmf-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.mmf-th { padding: 8px 0 4px 8px; border-bottom: 1px solid #14181a; color: #5b6468; font-size: 12px; line-height: 16px; font-weight: 600; text-align: left; vertical-align: bottom; }
+.mmf-td { padding: 8px 0 8px 8px; border-bottom: 1px solid #dcdcd4; color: #14181a; font-size: 14px; line-height: 20px; text-align: left; vertical-align: top; }
+.mmf-first { padding-left: 0; }
+.mmf-num { text-align: right; white-space: nowrap; }
+.mmf-td--sub { padding-left: 16px; color: #5b6468; }
+.mmf-td--rest { color: #5b6468; }
+.mmf-td--strong { font-weight: 700; }
+.mmf-td--total { border-top: 1px solid #14181a; border-bottom: 0; font-weight: 700; }
+
+/* Status chips: shape, word and tone together */
+.mmf-chip { display: inline-block; padding: 1px 8px; border: 1px solid #7d8589; border-radius: 4px; background: #ffffff; color: #5b6468; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+.mmf-chip--ok { border-color: #e3f2e9; background: #e3f2e9; color: #0b6b3f; }
+.mmf-chip--watch { border-color: #7a4b00; background: #fdecc8; color: #7a4b00; }
+.mmf-chip--late { border-color: #a32014; background: #a32014; color: #ffffff; }
+
+/* Progress bar: a two-cell table, so the fill width is a plain percentage */
+.mmf-bar { margin: 8px 0 12px; }
+.mmf-bar__row { width: 100%; border-collapse: collapse; }
+.mmf-bar__label { padding: 0 0 4px; color: #14181a; font-size: 14px; line-height: 20px; font-weight: 700; text-align: left; }
+.mmf-bar__pct { padding: 0 0 4px; color: #14181a; font-size: 14px; line-height: 20px; font-weight: 700; text-align: right; white-space: nowrap; }
+.mmf-bar__track { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #7d8589; border-radius: 4px; background: #ffffff; }
+.mmf-bar__fill { height: 10px; padding: 0; border-radius: 2px; background: #0b6b3f; font-size: 0; line-height: 0; }
+.mmf-bar__rest { height: 10px; padding: 0; font-size: 0; line-height: 0; }
+.mmf-bar__foot { padding: 4px 0 0; color: #5b6468; font-size: 12px; line-height: 16px; text-align: left; }
+.mmf-bar__foot--end { text-align: right; white-space: nowrap; }
+
+/* Checklist and bullets */
+.mmf-check { width: 100%; border-collapse: collapse; }
+.mmf-check__item { padding: 8px 8px 8px 0; border-bottom: 1px solid #dcdcd4; color: #14181a; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; vertical-align: top; }
+.mmf-check__note { display: block; color: #5b6468; font-size: 12px; line-height: 16px; font-weight: 400; }
+.mmf-check__status { padding: 8px 0; border-bottom: 1px solid #dcdcd4; text-align: right; vertical-align: top; white-space: nowrap; }
+.mmf-list { margin: 4px 0 0; padding: 0 0 0 20px; list-style-type: square; color: #14181a; font-size: 15px; line-height: 22px; }
+.mmf-list__item { margin: 0 0 8px; padding-left: 2px; }
+
+/* Note strip and footer */
+.mmf-note { padding: 8px 16px; border-bottom: 1px solid #7a4b00; background: #fdecc8; color: #7a4b00; font-size: 12px; line-height: 16px; font-weight: 600; }
+.mmf-footer { margin-top: 32px; padding: 12px 0 24px; border-top: 1px solid #dcdcd4; color: #5b6468; font-size: 12px; line-height: 16px; }
+
+/* Linked figures: same ink, a quiet underline. Each opens the detail behind the number. */
+.mmf-link { color: inherit; text-decoration: underline; text-decoration-color: #7d8589; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mmf-back { display: inline-block; margin: 16px 0 0; color: #0b6b3f; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; }
+.mmf-detail__title { margin: 8px 0 8px; color: #14181a; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.mmf-detail__lede { margin: 0 0 8px; color: #14181a; font-size: 15px; line-height: 22px; }
+.mmf-calc { margin: 12px 0; padding: 12px; border-radius: 8px; background: #f3f3ee; color: #14181a; font-size: 14px; line-height: 20px; }
+
+
+  /* Print and PDF only. Email clients may drop this block; every screen style is inline. */
+  @page { size: Letter; margin: 0.4in; }
+  @media print {
+    html, body { background: #ffffff !important; }
+    .mmf-outer, .mmf-outer-cell { background: #ffffff !important; padding: 0 !important; }
+    .mmf-report { max-width: none !important; zoom: 0.6; }
+    .mmf-tiles, .mmf-tiles tbody { display: block !important; }
+    .mmf-tiles tbody { display: flex !important; gap: 8px; padding: 0 8px; }
+    .mmf-tiles tr { display: contents !important; }
+    .mmf-tile { display: block !important; flex: 1 1 0; width: auto !important; }
+    .mmf-cols { column-count: 2; column-gap: 32px; }
+    .mmf-sec { margin-top: 0 !important; padding-top: 20px; }
+    .mmf-table, .mmf-check, .mmf-bar, .mmf-list, .mmf-td, .mmf-check__item { break-inside: avoid; }
+    .mmf-section, .mmf-sub { break-after: avoid; }
+    .mmf-caption { break-before: avoid; }
+    .mmf-footer { margin-top: 16px !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media print { .mmf-hint, .mmf-back { display: none !important; } }
+</style>
+</head>
+<body>
+<main class="gate" id="gate">
+  <div class="gate__card">
+    <div class="gate__band">MicroMart <span class="mmf-entity">Financing</span></div>
+    <form class="gate__body" id="form" autocomplete="off">
+      <h1 class="gate__title">Weekly report</h1>
+      <p class="gate__hint">For the partners. Enter the password to view.</p>
+      <label class="gate__label" for="pw">Password</label>
+      <input class="gate__input" id="pw" type="password" autocomplete="current-password" autofocus required>
+      <button class="gate__btn" id="go" type="submit">View report</button>
+      <p class="gate__err" id="err" role="alert"></p>
+    </form>
+  </div>
+</main>
+<div id="app" hidden></div>
+<script>
+(function () {
+  var D = __PQB_LOCKED_DATA__;
+  var u8 = function (s) { return Uint8Array.from(atob(s), function (ch) { return ch.charCodeAt(0); }); };
+  var form = document.getElementById('form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go'), app = document.getElementById('app'), open = false, lastY = 0;
+  async function decrypt(pass) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u8(D.s), iterations: D.n, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(D.i) }, key, u8(D.c)));
+  }
+  // One page at a time: the report, or the detail named in the address after #.
+  function route() {
+    if (!open) return;
+    var id = location.hash.slice(1), page = id && document.getElementById(id);
+    if (page && !page.classList.contains('mmf-detail')) page = null;
+    var report = document.getElementById('view-report');
+    if (!report.hidden && page) lastY = window.scrollY;
+    report.hidden = !!page;
+    Array.prototype.forEach.call(document.querySelectorAll('.mmf-detail'), function (s) { s.hidden = s !== page; });
+    window.scrollTo(0, page ? 0 : lastY);
+    document.title = (page ? page.querySelector('h1').textContent + ' \u2013 ' : '') + 'MicroMart Financing weekly report';
+  }
+  window.addEventListener('hashchange', route);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault(); err.textContent = ''; go.disabled = true;
+    try {
+      app.innerHTML = await decrypt(pw.value);
+      app.hidden = false; document.getElementById('gate').hidden = true; open = true; route();
+    } catch (x) {
+      err.textContent = (window.crypto && crypto.subtle) ? 'That password is not right.' : 'This browser cannot open the report. Use a current browser over https.';
+      pw.select();
+    }
+    go.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

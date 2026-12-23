@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>NBI Initial Business Review</title>
+<style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f8fafc}
+form{background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 12px #0001;text-align:center}input{padding:10px;font-size:16px;margin:12px 0;width:220px}
+button{padding:10px 20px;font-size:16px;background:#1e3a5f;color:#fff;border:0;border-radius:6px}#e{color:#b91c1c;height:18px}</style></head>
+<body><form id="f"><h3>NBI Initial Business Review</h3><input id="p" type="password" placeholder="Password" autofocus><br><button>Open</button><div id="e"></div></form>
+<script>
+const D=__PQB_LOCKED_DATA__;const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();try{
+const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},k,u(D.c)));
+document.open();document.write(h);document.close();}catch(e){document.getElementById('e').textContent='Wrong password';}};
+</script></body></html>
